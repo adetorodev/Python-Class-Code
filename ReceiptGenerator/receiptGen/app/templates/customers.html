@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Customers{% endblock %}
+{% block content %}
+<section class="space-y-6">
+  <div>
+    <h1 class="text-3xl font-semibold">Customers</h1>
+    <p class="mt-1 text-slate-400">Maintain your client contacts in one place.</p>
+  </div>
+  <form action="/customers" method="post" class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 shadow-xl shadow-slate-950/30">
+    <h2 class="mb-4 text-xl font-semibold">Add a customer</h2>
+    <div class="grid gap-4 md:grid-cols-2">
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Name</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="name" required />
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Email</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="email" type="email" />
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Phone</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="phone" />
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Address</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="address" />
+      </div>
+    </div>
+    <button class="mt-5 rounded-full bg-brand-600 px-4 py-2 font-medium text-white transition hover:bg-brand-700" type="submit">Save customer</button>
+  </form>
+  <div class="grid gap-4 md:grid-cols-2">
+    {% for customer in customers %}
+    <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 shadow-xl shadow-slate-950/30">
+      <h3 class="text-lg font-semibold">{{ customer.name }}</h3>
+      <p class="mt-2 text-sm text-slate-400">Email: {{ customer.email or '—' }}</p>
+      <p class="text-sm text-slate-400">Phone: {{ customer.phone or '—' }}</p>
+      <p class="text-sm text-slate-400">Address: {{ customer.address or '—' }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

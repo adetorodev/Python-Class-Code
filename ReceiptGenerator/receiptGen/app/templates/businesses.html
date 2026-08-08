@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Businesses{% endblock %}
+{% block content %}
+<section class="space-y-6">
+  <div>
+    <h1 class="text-3xl font-semibold">Business profiles</h1>
+    <p class="mt-1 text-slate-400">Keep your business details organized for every receipt.</p>
+  </div>
+  <form action="/businesses" method="post" class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 shadow-xl shadow-slate-950/30">
+    <h2 class="mb-4 text-xl font-semibold">Add a new business</h2>
+    <div class="grid gap-4 md:grid-cols-2">
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Business name</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="business_name" required />
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Email</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="email" type="email" />
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Phone</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="phone" />
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Website</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="website" />
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Address</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="address" />
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Tax number</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="tax_number" />
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Currency</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="currency" />
+      </div>
+    </div>
+    <button class="mt-5 rounded-full bg-brand-600 px-4 py-2 font-medium text-white transition hover:bg-brand-700" type="submit">Save business</button>
+  </form>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    {% for business in businesses %}
+    <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 shadow-xl shadow-slate-950/30">
+      <h3 class="text-lg font-semibold">{{ business.business_name }}</h3>
+      <p class="mt-2 text-sm text-slate-400">Email: {{ business.email or '—' }}</p>
+      <p class="text-sm text-slate-400">Phone: {{ business.phone or '—' }}</p>
+      <p class="text-sm text-slate-400">Currency: {{ business.currency or '—' }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

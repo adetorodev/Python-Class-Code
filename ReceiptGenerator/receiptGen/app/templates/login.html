@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="flex min-h-[70vh] items-center justify-center">
+  <div class="w-full max-w-md rounded-3xl border border-white/10 bg-slate-900/70 p-8 shadow-2xl shadow-slate-950/40">
+    <h2 class="text-2xl font-semibold">Welcome back</h2>
+    <p class="mt-2 text-sm text-slate-400">Sign in to continue managing your receipts.</p>
+    <form action="/login" method="post" class="mt-6 space-y-4">
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Email</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 outline-none ring-0" name="email" type="email" required />
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Password</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 outline-none ring-0" name="password" type="password" required />
+      </div>
+      <button class="w-full rounded-full bg-brand-600 px-4 py-3 font-medium text-white transition hover:bg-brand-700" type="submit">Login</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

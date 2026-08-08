@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% block title %}Generate Receipt{% endblock %}
+{% block content %}
+<section class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-3xl font-semibold">Generate receipt</h1>
+      <p class="mt-1 text-slate-400">Fill in the details below. Your receipt will be saved and downloaded as a PDF.</p>
+    </div>
+    <a class="rounded-full border border-white/10 px-4 py-2 text-sm transition hover:bg-white/10" href="/receipts">View history</a>
+  </div>
+
+  {% if not businesses %}
+  <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 text-sm text-slate-400">
+    You need a business before generating a receipt.
+    <a class="font-medium text-brand-500 hover:underline" href="/businesses">Create a business</a> first.
+  </div>
+  {% endif %}
+  {% if not customers %}
+  <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 text-sm text-slate-400">
+    You need a customer before generating a receipt.
+    <a class="font-medium text-brand-500 hover:underline" href="/customers">Add a customer</a> first.
+  </div>
+  {% endif %}
+
+  <form id="receipt-form" action="/receipts" method="post" class="space-y-6">
+    <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 shadow-xl shadow-slate-950/30">
+      <h2 class="mb-4 text-lg font-semibold">Details</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <div>
+          <label class="mb-1 block text-sm text-slate-400" for="business_id">Business</label>
+          <select id="business_id" name="business_id" class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" required>
+            <option value="" disabled selected>Select a business</option>
+            {% for business in businesses %}
+            <option value="{{ business.id }}" data-currency="{{ business.currency or '' }}">{{ business.business_name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="mb-1 block text-sm text-slate-400" for="customer_id">Customer</label>
+          <select id="customer_id" name="customer_id" class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" required>
+            <option value="" disabled selected>Select a customer</option>
+            {% for customer in customers %}
+            <option value="{{ customer.id }}">{{ customer.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="mb-1 block text-sm text-slate-400" for="payment_method">Payment method</label>
+          <select id="payment_method" name="payment_method" class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3">
+            <option value="">Select payment method</option>
+            <option value="Cash">Cash</option>
+            <option value="Card">Card</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Mobile Money">Mobile Money</option>
+          </select>
+        </div>
+        <div>
+          <label class="mb-1 block text-sm text-slate-400" for="currency">Currency</label>
+          <input id="currency" name="currency" value="{{ default_currency }}" class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" />
+        </div>
+        <div>
+          <label class="mb-1 block text-sm text-slate-400" for="status">Status</label>
+          <select id="status" name="status" class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3">
+            <option value="draft" selected>Draft</option>
+            <option value="sent">Sent</option>
+            <option value="paid">Paid</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 shadow-xl shadow-slate-950/30">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-lg font-semibold">Items</h2>
+        <button id="add-item" type="button" class="rounded-full border border-white/10 px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10">+ Add item</button>
+      </div>
+      <div id="items" class="space-y-3">
+        <div class="grid grid-cols-[1fr_5rem_6rem_6rem_auto] items-end gap-3">
+          <div>
+            <label class="mb-1 block text-xs text-slate-400">Description</label>
+            <input class="item-description w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="items[0][description]" required />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs text-slate-400">Qty</label>
+            <input class="item-quantity w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="items[0][quantity]" type="number" min="0" step="1" value="1" required />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs text-slate-400">Unit price</label>
+            <input class="item-price w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="items[0][price]" type="number" min="0" step="0.01" value="0" required />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs text-slate-400">Total</label>
+            <input class="item-total w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-slate-400" type="text" readonly />
+          </div>
+          <button type="button" class="remove-item mb-1 hidden rounded-2xl border border-white/10 px-3 py-3 text-sm text-slate-400 transition hover:bg-white/10 hover:text-red-400">Remove</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 shadow-xl shadow-slate-950/30">
+      <h2 class="mb-4 text-lg font-semibold">Totals</h2>
+      <div class="grid gap-4 md:grid-cols-3">
+        <div>
+          <label class="mb-1 block text-sm text-slate-400" for="discount">Discount ({{ default_currency }})</label>
+          <input id="discount" name="discount" type="number" min="0" step="0.01" value="0" class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" />
+        </div>
+        <div>
+          <label class="mb-1 block text-sm text-slate-400" for="tax">Tax (%)</label>
+          <input id="tax" name="tax" type="number" min="0" step="0.01" value="0" class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" />
+        </div>
+      </div>
+      <div class="mt-4 space-y-1 text-sm">
+        <p class="flex justify-between text-slate-400"><span>Subtotal</span><span id="subtotal">0.00</span></p>
+        <p class="flex justify-between text-slate-400"><span>Discount</span><span id="discount-label">0.00</span></p>
+        <p class="flex justify-between text-slate-400"><span>Tax</span><span id="tax-label">0.00</span></p>
+        <p class="flex justify-between border-t border-white/10 pt-2 text-lg font-semibold"><span>Grand total</span><span id="grand-total">0.00</span></p>
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 shadow-xl shadow-slate-950/30">
+      <h2 class="mb-4 text-lg font-semibold">Notes</h2>
+      <textarea id="notes" name="notes" rows="3" class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" placeholder="Optional note for the customer"></textarea>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-end gap-3">
+      <a class="rounded-full border border-white/10 px-4 py-2 font-medium text-slate-200 transition hover:bg-white/10" href="/dashboard">Cancel</a>
+      <button class="rounded-full bg-brand-600 px-6 py-2 font-medium text-white transition hover:bg-brand-700" type="submit">Generate receipt</button>
+    </div>
+  </form>
+</section>
+
+<script>
+  const itemsContainer = document.getElementById('items');
+  const currencyInput = document.getElementById('currency');
+  const discountInput = document.getElementById('discount');
+  const taxInput = document.getElementById('tax');
+  const businessSelect = document.getElementById('business_id');
+
+  businessSelect.addEventListener('change', () => {
+    const option = businessSelect.selectedOptions[0];
+    if (option && option.dataset.currency) currencyInput.value = option.dataset.currency;
+  });
+
+  function rowData(row) {
+    const qty = parseFloat(row.querySelector('.item-quantity').value) || 0;
+    const price = parseFloat(row.querySelector('.item-price').value) || 0;
+    return { qty, price, total: qty * price };
+  }
+
+  function recalc() {
+    let subtotal = 0;
+    document.querySelectorAll('.item-total').forEach((el) => {
+      const row = el.closest('.grid');
+      const data = rowData(row);
+      el.value = data.total.toFixed(2);
+      subtotal += data.total;
+    });
+    const discount = parseFloat(discountInput.value) || 0;
+    const taxRate = parseFloat(taxInput.value) || 0;
+    const afterDiscount = subtotal - discount;
+    const tax = afterDiscount * taxRate / 100;
+    const total = afterDiscount + tax;
+    document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+    document.getElementById('discount-label').textContent = '-' + discount.toFixed(2);
+    document.getElementById('tax-label').textContent = tax.toFixed(2);
+    document.getElementById('grand-total').textContent = total.toFixed(2);
+  }
+
+  function addItem() {
+    const index = itemsContainer.children.length;
+    const row = document.createElement('div');
+    row.className = 'grid grid-cols-[1fr_5rem_6rem_6rem_auto] items-end gap-3';
+    row.innerHTML = `
+      <div>
+        <label class="mb-1 block text-xs text-slate-400">Description</label>
+        <input class="item-description w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="items[${index}][description]" required />
+      </div>
+      <div>
+        <label class="mb-1 block text-xs text-slate-400">Qty</label>
+        <input class="item-quantity w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="items[${index}][quantity]" type="number" min="0" step="1" value="1" required />
+      </div>
+      <div>
+        <label class="mb-1 block text-xs text-slate-400">Unit price</label>
+        <input class="item-price w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="items[${index}][price]" type="number" min="0" step="0.01" value="0" required />
+      </div>
+      <div>
+        <label class="mb-1 block text-xs text-slate-400">Total</label>
+        <input class="item-total w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-slate-400" type="text" readonly />
+      </div>
+      <button type="button" class="remove-item rounded-2xl border border-white/10 px-3 py-3 text-sm text-slate-400 transition hover:bg-white/10 hover:text-red-400">Remove</button>
+    `;
+    itemsContainer.appendChild(row);
+    wireRow(row);
+    updateRemoveButtons();
+    recalc();
+  }
+
+  function wireRow(row) {
+    row.querySelectorAll('input').forEach((input) => {
+      input.addEventListener('input', recalc);
+    });
+    row.querySelector('.remove-item').addEventListener('click', () => {
+      row.remove();
+      reindex();
+      updateRemoveButtons();
+      recalc();
+    });
+  }
+
+  function reindex() {
+    Array.from(itemsContainer.children).forEach((row, index) => {
+      row.querySelector('.item-description').name = `items[${index}][description]`;
+      row.querySelector('.item-quantity').name = `items[${index}][quantity]`;
+      row.querySelector('.item-price').name = `items[${index}][price]`;
+    });
+  }
+
+  function updateRemoveButtons() {
+    const buttons = document.querySelectorAll('.remove-item');
+    buttons.forEach((btn) => btn.classList.toggle('hidden', buttons.length === 1));
+  }
+
+  document.getElementById('add-item').addEventListener('click', addItem);
+  discountInput.addEventListener('input', recalc);
+  taxInput.addEventListener('input', recalc);
+  wireRow(itemsContainer.firstElementChild);
+  updateRemoveButtons();
+  recalc();
+</script>
+{% endblock %}

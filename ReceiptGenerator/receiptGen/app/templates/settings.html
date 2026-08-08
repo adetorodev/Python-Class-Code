@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<section class="flex items-center justify-center">
+  <form action="/settings" method="post" class="w-full max-w-2xl rounded-3xl border border-white/10 bg-slate-900/70 p-8 shadow-xl shadow-slate-950/30">
+    <h1 class="text-3xl font-semibold">User settings</h1>
+    <p class="mt-2 text-slate-400">Adjust how your receipt workspace feels and behaves.</p>
+    <div class="mt-6 space-y-4">
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Display name</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="display_name" value="{{ settings.display_name if settings else '' }}" />
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Theme</label>
+        <select class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="theme">
+          <option value="classic" {% if settings and settings.theme == 'classic' %}selected{% endif %}>Classic</option>
+          <option value="minimal" {% if settings and settings.theme == 'minimal' %}selected{% endif %}>Minimal</option>
+          <option value="modern" {% if settings and settings.theme == 'modern' %}selected{% endif %}>Modern</option>
+        </select>
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Default currency</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="default_currency" value="{{ settings.default_currency if settings else 'USD' }}" />
+      </div>
+    </div>
+    <button class="mt-6 rounded-full bg-brand-600 px-4 py-2 font-medium text-white transition hover:bg-brand-700" type="submit">Save settings</button>
+  </form>
+</section>
+{% endblock %}

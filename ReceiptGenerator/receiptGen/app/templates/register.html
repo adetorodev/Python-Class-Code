@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="flex min-h-[70vh] items-center justify-center">
+  <div class="w-full max-w-md rounded-3xl border border-white/10 bg-slate-900/70 p-8 shadow-2xl shadow-slate-950/40">
+    <h2 class="text-2xl font-semibold">Create your account</h2>
+    <p class="mt-2 text-sm text-slate-400">Start building a more organized receipt workflow.</p>
+    <form action="/register" method="post" class="mt-6 space-y-4">
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Full name</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 outline-none ring-0" name="name" required />
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Email</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 outline-none ring-0" name="email" type="email" required />
+      </div>
+      <div>
+        <label class="mb-2 block text-sm text-slate-300">Password</label>
+        <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 outline-none ring-0" name="password" type="password" required />
+      </div>
+      <button class="w-full rounded-full bg-brand-600 px-4 py-3 font-medium text-white transition hover:bg-brand-700" type="submit">Register</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

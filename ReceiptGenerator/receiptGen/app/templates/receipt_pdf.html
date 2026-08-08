@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Receipt PDF</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 24px; }
+      .header { margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+      .totals { margin-top: 20px; font-weight: bold; }
+      .theme-modern { color: #1d4ed8; }
+      .theme-minimal { color: #111827; }
+      .theme-classic { color: #7c2d12; }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1 class="theme-{{ theme }}">Receipt</h1>
+      <p>{{ receipt.receipt_number }}</p>
+    </div>
+    <p><strong>Total:</strong> {{ receipt.total }} {{ receipt.currency }}</p>
+    <ul>
+      {% for item in receipt['items'] %}
+      <li>{{ item.description }} x {{ item.quantity }} = {{ item.total }}</li>
+      {% endfor %}
+    </ul>
+    <div class="totals">Grand Total: {{ receipt.total }} {{ receipt.currency }}</div>
+  </body>
+</html>

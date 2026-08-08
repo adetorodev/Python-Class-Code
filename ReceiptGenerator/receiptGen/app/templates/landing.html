@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}ReceiptGen{% endblock %}
+{% block content %}
+<div class="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+  <section class="space-y-6">
+    <div class="inline-flex rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 text-sm text-brand-200">
+      Modern invoicing for fast-moving teams
+    </div>
+    <div class="space-y-4">
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Create polished receipts in minutes.</h1>
+      <p class="max-w-xl text-lg text-slate-300">ReceiptGen helps you manage businesses, customers, receipts, and delivery from one clean workspace.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a class="rounded-full bg-brand-600 px-5 py-3 font-medium text-white transition hover:bg-brand-700" href="/register">Get started</a>
+      <a class="rounded-full border border-white/15 px-5 py-3 font-medium text-slate-200 transition hover:bg-white/10" href="/login">Login</a>
+    </div>
+  </section>
+  <aside class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-slate-950/40">
+    <h2 class="text-xl font-semibold">What’s included</h2>
+    <ul class="mt-4 space-y-3 text-sm text-slate-300">
+      <li class="rounded-2xl bg-white/5 p-3">Secure registration and login</li>
+      <li class="rounded-2xl bg-white/5 p-3">Dashboard analytics and business views</li>
+      <li class="rounded-2xl bg-white/5 p-3">Receipt generation, history, and export</li>
+    </ul>
+  </aside>
+</div>
+{% endblock %}

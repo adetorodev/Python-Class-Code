@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}ReceiptGen{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#eff6ff',
+                500: '#2563eb',
+                600: '#1d4ed8',
+                700: '#1e40af'
+              }
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100">
+    <div class="mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-6 sm:px-6 lg:px-8">
+      <header class="mb-8 flex items-center justify-between rounded-2xl border border-white/10 bg-white/10 px-5 py-4 backdrop-blur">
+        <a href="/" class="text-xl font-semibold tracking-tight">ReceiptGen</a>
+        <nav class="flex items-center gap-3 text-sm">
+          <a href="/dashboard" class="rounded-full px-3 py-2 hover:bg-white/10">Dashboard</a>
+          <a href="/businesses" class="rounded-full px-3 py-2 hover:bg-white/10">Businesses</a>
+          <a href="/customers" class="rounded-full px-3 py-2 hover:bg-white/10">Customers</a>
+          <a href="/receipts" class="rounded-full px-3 py-2 hover:bg-white/10">Receipts</a>
+        </nav>
+      </header>
+      <main class="flex-1">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </body>
+</html>

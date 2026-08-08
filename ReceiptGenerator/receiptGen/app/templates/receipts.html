@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Receipts{% endblock %}
+{% block content %}
+<section class="space-y-6">
+  <div>
+    <h1 class="text-3xl font-semibold">Receipt history</h1>
+    <p class="mt-1 text-slate-400">Search, filter, and revisit your generated receipts.</p>
+  </div>
+  <form class="rounded-3xl border border-white/10 bg-slate-900/70 p-4 shadow-xl shadow-slate-950/30" method="get">
+    <div class="grid gap-4 md:grid-cols-[1.2fr_0.7fr_0.3fr]">
+      <input class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="search" placeholder="Search by receipt, customer, or amount" value="{{ search }}" />
+      <select class="rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3" name="status">
+        <option value="">All statuses</option>
+        <option value="draft" {% if status == 'draft' %}selected{% endif %}>Draft</option>
+        <option value="sent" {% if status == 'sent' %}selected{% endif %}>Sent</option>
+      </select>
+      <button class="rounded-full bg-brand-600 px-4 py-3 font-medium text-white transition hover:bg-brand-700" type="submit">Filter</button>
+    </div>
+  </form>
+  <div class="space-y-3">
+    {% if receipts %}
+      {% for receipt in receipts %}
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-xl shadow-slate-950/30">
+        <div>
+          <h3 class="text-lg font-semibold">{{ receipt.receipt_number }}</h3>
+          <p class="mt-1 text-sm text-slate-400">Total: {{ receipt.total }} {{ receipt.currency }} • Customer: {{ receipt.customer_name or '—' }} • Payment: {{ receipt.payment_method or '—' }}</p>
+        </div>
+        <div class="flex gap-2">
+          <a class="rounded-full border border-white/10 px-3 py-2 text-sm transition hover:bg-white/10" href="/receipts/{{ receipt.id }}">View</a>
+          <a class="rounded-full border border-white/10 px-3 py-2 text-sm transition hover:bg-white/10" href="/receipts/{{ receipt.id }}/pdf">PDF</a>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 text-slate-400">No receipts yet.</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
