@@ -1,0 +1,5 @@
+qrcode>=7.4
+pillow>=10.0
+opencv-python>=4.8
+pyzbar>=0.1.9
+PyQt6>=6.6
