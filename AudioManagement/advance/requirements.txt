@@ -1,0 +1,6 @@
+PyQt6>=6.6
+pygame>=2.5
+bcrypt>=4.0
+mutagen>=1.46
+Pillow>=10.0
+numpy>=1.26
