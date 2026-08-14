@@ -1,0 +1,14 @@
+[
+  {
+    "type": "click",
+    "x": 500,
+    "y": 300,
+    "button": "Button.left",
+    "time": 0.0
+  },
+  {
+    "type": "keyboard",
+    "key": "hello",
+    "time": 0.5
+  }
+]
